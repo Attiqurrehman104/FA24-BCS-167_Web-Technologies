@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Soundpeats Pop Clip 2 Open Ear Bluetooth Earbuds",
+    "price": 12999,
+    "oldPrice": 15000,
+    "image": "https://soundpeats.pk/cdn/shop/files/2_0d864ce6-183e-4dce-8550-9031b09394a1.png?v=1789397394&width=533",
+    "description": "Soundpeats Pop Clip 2 Open Ear Bluetooth Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 2,
+    "name": "Soundpeats Air 5 Pro Wireless Earbuds",
+    "price": 17999,
+    "oldPrice": 21500,
+    "image": "https://soundpeats.pk/cdn/shop/files/WhatsApp_Image_2025-09-29_at_2.06.51_PM.jpg?v=1759136898&width=533",
+    "description": "Soundpeats Air 5 Pro Wireless Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 3,
+    "name": "Soundpeats Air5 Pro+ Hybrid ANC Earbuds",
+    "price": 19999,
+    "oldPrice": 24500,
+    "image": "https://soundpeats.pk/cdn/shop/files/1_04e10e9e-45b0-4934-b1a5-c80cf880b9e9.png?v=1769179426&width=533",
+    "description": "Soundpeats Air5 Pro+ Hybrid ANC Earbuds, sold by the authentic SoundPEATS seller in Pakistan.",
+    "gallery": [
+      "https://soundpeats.pk/cdn/shop/files/1_04e10e9e-45b0-4934-b1a5-c80cf880b9e9.png?v=1769179426&width=533",
+      "https://soundpeats.pk/cdn/shop/files/2_903819d8-05f7-4de6-9aaa-bee5474eb49e.png?v=1769185120&width=533"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Soundpeats T3 Pro ANC Bluetooth Earbuds",
+    "price": 4499,
+    "oldPrice": 6500,
+    "image": "https://soundpeats.pk/cdn/shop/files/T3Pro8.webp?v=1750955987&width=533",
+    "description": "Soundpeats T3 Pro ANC Bluetooth Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 5,
+    "name": "Soundpeats C30 Hybrid ANC Wireless Earbuds",
+    "price": 6599,
+    "oldPrice": 7000,
+    "image": "https://soundpeats.pk/cdn/shop/files/C3014.png?v=1765294283&width=533",
+    "description": "Soundpeats C30 Hybrid ANC Wireless Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 6,
+    "name": "Soundpeats Q3 Pro ANC Wireless Earbuds",
+    "price": 5499,
+    "oldPrice": 6000,
+    "image": "https://soundpeats.pk/cdn/shop/files/Q3Pro1.png?v=1765295622&width=533",
+    "description": "Soundpeats Q3 Pro ANC Wireless Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 7,
+    "name": "Soundpeats Cove Pro Hybrid ANC Over Ear Headphones",
+    "price": 10799,
+    "oldPrice": 15000,
+    "image": "https://soundpeats.pk/cdn/shop/files/CovePro.png?v=1769173285&width=533",
+    "description": "Soundpeats Cove Pro Hybrid ANC Over Ear Headphones, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 8,
+    "name": "Soundpeats H3 Wireless Earbuds",
+    "price": 21999,
+    "oldPrice": 30000,
+    "image": "https://soundpeats.pk/cdn/shop/files/1_dda0163e-5a73-4f09-bc75-2fc30aa7194b.png?v=1764430584&width=533",
+    "description": "Soundpeats H3 Wireless Earbuds, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 9,
+    "name": "Soundpeats Clip 1 Open-Ear Clip-On Earphones",
+    "price": 9999,
+    "oldPrice": 12500,
+    "image": "https://soundpeats.pk/cdn/shop/files/Clip1.png?v=1765297041&width=533",
+    "description": "Soundpeats Clip 1 Open-Ear Clip-On Earphones, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 10,
+    "name": "Soundpeats Open-ear Clip-on Earbuds PearlClip Pro",
+    "price": 9999,
+    "oldPrice": 16499,
+    "image": "https://soundpeats.pk/cdn/shop/files/PearlClip_2.webp?v=1769178888&width=533",
+    "description": "Soundpeats Open-ear Clip-on Earbuds PearlClip Pro, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 11,
+    "name": "Soundpeats Air4 Wireless ANC Earbuds \u2013 Transparent Edition Black",
+    "price": 13249,
+    "oldPrice": 15000,
+    "image": "https://soundpeats.pk/cdn/shop/files/Soundpeats_Air4_Wireless_ANC_Airpods_Transparent_Edition_Black.png?v=1739634307&width=533",
+    "description": "Soundpeats Air4 Wireless ANC Earbuds \u2013 Transparent Edition Black, sold by the authentic SoundPEATS seller in Pakistan."
+  },
+  {
+    "id": 12,
+    "name": "Soundpeats Space ANC Wireless Headset - Black",
+    "price": 10749,
+    "oldPrice": 13500,
+    "image": "https://soundpeats.pk/cdn/shop/files/Soundpeats_Space_Wireless_Headset_-_Black.png?v=1739635221&width=533",
+    "description": "Soundpeats Space ANC Wireless Headset - Black, sold by the authentic SoundPEATS seller in Pakistan."
+  }
+]
