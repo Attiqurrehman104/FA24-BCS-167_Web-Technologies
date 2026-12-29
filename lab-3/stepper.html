@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantity stepper</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    button, input { font-size: 1.1rem; padding: 8px 14px; }
+    input[type=search], input[type=email] { width: 100%; box-sizing: border-box; }
+    li { padding: 4px 0; }
+    .ok { color: #137333; }
+    .bad { color: #c5221f; }
+  </style>
+</head>
+<body>
+  <h1>Quantity stepper</h1>
+  <button type="button" id="minus" aria-label="Decrease quantity">&minus;</button>
+  <output id="qty">1</output>
+  <button type="button" id="plus" aria-label="Increase quantity">+</button>
+  <script>
+    const qty = document.getElementById("qty");
+    const minus = document.getElementById("minus");
+    let count = 1;
+
+    function show() {
+      qty.textContent = count;
+      minus.disabled = count === 1;
+    }
+
+    minus.addEventListener("click", () => {
+      count = Math.max(1, count - 1);   // never below 1
+      show();
+    });
+    document.getElementById("plus").addEventListener("click", () => {
+      count++;
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

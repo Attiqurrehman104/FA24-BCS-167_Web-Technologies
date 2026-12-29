@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    button, input { font-size: 1.1rem; padding: 8px 14px; }
+    input[type=search], input[type=email] { width: 100%; box-sizing: border-box; }
+    li { padding: 4px 0; }
+    .ok { color: #137333; }
+    .bad { color: #c5221f; }
+  </style>
+</head>
+<body>
+  <h1>Email checker</h1>
+  <label for="email">Email address</label>
+  <input type="email" id="email" autocomplete="off">
+  <p id="msg" aria-live="polite"></p>
+  <script>
+    // text @ text . at least two letters, with no spaces
+    const pattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+    const msg = document.getElementById("msg");
+
+    document.getElementById("email").addEventListener("input", e => {
+      const value = e.target.value;
+      if (value === "") {
+        msg.textContent = "";
+        return;
+      }
+      const valid = pattern.test(value);
+      msg.textContent = valid ? "\u2714 Valid email" : "\u2716 Enter an email like name@example.com";
+      msg.className = valid ? "ok" : "bad";
+    });
+  </script>
+</body>
+</html>

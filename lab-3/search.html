@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live product search</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    button, input { font-size: 1.1rem; padding: 8px 14px; }
+    input[type=search], input[type=email] { width: 100%; box-sizing: border-box; }
+    ul { padding: 0; }
+    li { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+    .ok { color: #137333; }
+    .bad { color: #c5221f; }
+  </style>
+</head>
+<body>
+  <h1>Live product search</h1>
+  <label for="search">Search products</label>
+  <input type="search" id="search" autocomplete="off">
+  <ul id="list"></ul>
+  <p id="empty" hidden>No products found.</p>
+  <script>
+    const products = [
+      { name: "Pop Clip 2", image: "images/p1.jpg" },
+      { name: "Air 5 Pro", image: "images/p2.jpg" },
+      { name: "Air5 Pro+", image: "images/p3.jpg" },
+      { name: "T3 Pro", image: "images/p4.jpg" },
+      { name: "Clip 1", image: "images/p5.jpg" },
+      { name: "PearlClip Pro", image: "images/p6.jpg" },
+      { name: "Air4", image: "images/p7.jpg" },
+      { name: "Space Headset", image: "images/p8.jpg" },
+      { name: "Q3 Pro", image: "https://soundpeats.pk/cdn/shop/files/Q3Pro1.png?v=1765295622&width=200" },
+      { name: "H3 Earbuds", image: "https://soundpeats.pk/cdn/shop/files/1_dda0163e-5a73-4f09-bc75-2fc30aa7194b.png?v=1764430584&width=200" },
+    ];
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+
+    function render(items) {
+      list.innerHTML = "";
+      items.forEach(({ name, image }) => {
+        const li = document.createElement("li");
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = "";
+        img.width = img.height = 64;
+        img.onerror = () => img.style.visibility = "hidden";
+        li.append(img, name);
+        list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    document.getElementById("search").addEventListener("input", e => {
+      const term = e.target.value.trim().toLowerCase();
+      render(products.filter(p => p.name.toLowerCase().includes(term)));
+    });
+    render(products);
+  </script>
+</body>
+</html>
