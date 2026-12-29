@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 16px; }
+    ul { padding: 0; }
+    li { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #ddd; padding: 8px 0; list-style: none; }
+    li strong { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status">Loading...</p>
+  <ul id="list"></ul>
+  <script>
+    async function loadProducts() {
+      const status = document.getElementById("status");
+      try {
+        const response = await fetch("/api/products");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const products = await response.json();
+
+        for (const p of products) {
+          const li = document.createElement("li");
+          const img = document.createElement("img");
+          img.src = p.image;
+          img.alt = p.name;
+          img.width = img.height = 72;
+          const price = document.createElement("strong");
+          price.textContent = "Rs. " + p.price.toLocaleString("en-US");
+          li.append(img, p.name, price);
+          document.getElementById("list").appendChild(li);
+        }
+        status.textContent = products.length + " products loaded";
+      } catch (error) {
+        status.textContent = "Could not load products. Is the server running? (" + error.message + ")";
+      }
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
