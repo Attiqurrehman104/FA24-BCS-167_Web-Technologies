@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+
+  <main class="container py-4">
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/#products">New Arrivals</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
+      </ol>
+    </nav>
+
+    <article class="row g-4 g-lg-5">
+
+      <div class="col-12 col-md-6">
+        <figure class="mb-3">
+          <img class="detail-main-img" src="<%= product.image || '/SDPT_Logo.avif' %>" alt="<%= product.name %>">
+          <figcaption class="visually-hidden">Main product photo</figcaption>
+        </figure>
+        <% if (product.gallery.length > 0) { %>
+          <div class="row g-2">
+            <% [product.image].concat(product.gallery).forEach(function (photo, index) { %>
+              <div class="col-4">
+                <img class="detail-thumb" src="<%= photo %>" alt="<%= product.name %> thumbnail <%= index + 1 %>">
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <% if (product.oldPrice > product.price) { %>
+          <span class="badge text-bg-danger mb-2">Sale</span>
+        <% } %>
+        <h1 class="detail-title"><%= product.name %></h1>
+
+        <p class="mb-3">
+          <span class="detail-price">Rs.<%= money(product.price) %></span>
+          <% if (product.oldPrice > product.price) { %>
+            <span class="detail-price-old">Rs.<%= money(product.oldPrice) %></span>
+          <% } %>
+        </p>
+
+        <p class="mb-1"><strong>Category:</strong> <%= product.category %></p>
+        <% if (product.stock > 0) { %>
+          <p class="fw-semibold text-success">In stock</p>
+        <% } else { %>
+          <p class="fw-semibold text-danger">Out of stock</p>
+        <% } %>
+
+        <p><%= product.description %></p>
+
+        <h2 class="h6 fw-bold mt-4">Highlights</h2>
+        <ul class="feature-list">
+          <% product.highlights.forEach(function (point) { %>
+            <li><%= point %></li>
+          <% }) %>
+          <li>100% genuine product from an authentic seller</li>
+          <li>Free shipping on orders of Rs.<%= freeShippingFrom.toLocaleString('en-US') %> or more</li>
+          <li>Delivery in 2&ndash;4 working days; pay by bank transfer or COD</li>
+        </ul>
+
+        <form class="row g-3 align-items-end mt-3" action="/cart/add/<%= product.id %>" method="post">
+          <div class="col-auto">
+            <label for="quantity" class="form-label fw-semibold mb-1">Quantity</label>
+            <input type="number" id="quantity" name="quantity" class="form-control qty-input"
+                   value="1" min="1" max="<%= Math.max(1, Math.min(maxQty, product.stock)) %>"
+                   <%= product.stock > 0 ? '' : 'disabled' %> required>
+          </div>
+          <div class="col-12 col-sm">
+            <button type="submit" class="btn btn-brand btn-lg w-100" <%= product.stock > 0 ? '' : 'disabled' %>>Add to Cart</button>
+          </div>
+        </form>
+      </div>
+    </article>
+  </main>
+
+<%- include('partials/footer') %>

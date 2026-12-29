@@ -1,0 +1,22 @@
+{
+  "name": "soundpeats-final",
+  "version": "1.0.0",
+  "description": "Soundpeats.pk e-commerce site served by Express and MongoDB (CSC336 lab final)",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "connect-flash": "^0.1.1",
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.13.7"
+  }
+}

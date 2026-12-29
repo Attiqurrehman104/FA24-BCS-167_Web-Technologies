@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+  <main class="container py-4">
+    <h1 class="section-title">Your Cart</h1>
+
+    <% if (items.length === 0) { %>
+      <p>Your cart is empty</p>
+      <a class="btn btn-brand px-4" href="/#products">Back to shop</a>
+    <% } else { %>
+
+      <% items.forEach(function (item) { %>
+        <div class="cart-box mb-3">
+        <div class="row g-3 align-items-center">
+          <div class="col-4 col-md-2">
+            <img class="detail-thumb" src="<%= item.product.image || '/SDPT_Logo.avif' %>" alt="<%= item.product.name %>">
+          </div>
+          <div class="col-8 col-md-3">
+            <h2 class="product-name"><a href="/products/<%= item.product.id %>"><%= item.product.name %></a></h2>
+            <span class="price-now">Rs.<%= money(item.product.price) %></span>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <form class="d-flex gap-2" action="/cart/update/<%= item.product.id %>" method="post">
+                <input type="number" name="quantity" class="form-control qty-input" aria-label="Quantity"
+                       value="<%= item.qty %>" min="0" max="<%= item.max %>" required>
+                <button type="submit" class="btn btn-brand">Update</button>
+              </form>
+              <form action="/cart/remove/<%= item.product.id %>" method="post">
+                <button type="submit" class="btn btn-outline-danger">Remove</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-12 col-md-3 text-md-end">
+            Line total: <span class="price-now">Rs.<%= money(item.lineTotal) %></span>
+          </div>
+        </div>
+        </div>
+      <% }) %>
+
+      <div class="row justify-content-end">
+        <div class="col-12 col-md-6 col-lg-5">
+          <div class="cart-box">
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span><span>Rs.<%= money(subtotal) %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Shipping</span><span><%= shipping === 0 ? 'Free' : 'Rs.' + money(shipping) %></span>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-2">
+              <strong>Grand total</strong><strong>Rs.<%= money(grandTotal) %></strong>
+            </div>
+            <% if (remaining > 0) { %>
+              <p class="alert alert-warning mt-3 mb-0">Add Rs. <%= money(remaining) %> more for free shipping</p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-outline-dark" href="/#products">Continue shopping</a>
+        <form action="/cart/clear" method="post">
+          <button type="submit" class="btn btn-outline-danger">Clear cart</button>
+        </form>
+      </div>
+    <% } %>
+  </main>
+
+<%- include('partials/footer') %>

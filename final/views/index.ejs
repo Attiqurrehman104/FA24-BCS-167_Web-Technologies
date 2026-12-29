@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+  <main>
+
+    <section class="hero ">
+      <div><img class="img-fluid w-100" src="/sound-peats.png" alt=""></div>
+    </section>
+
+    <section class="container py-5" id="products">
+      <h2 class="section-title">New Arrivals</h2>
+
+      <% if (products.length === 0) { %>
+        <p>No products available</p>
+      <% } else { %>
+        <div class="row g-3">
+          <% products.forEach(function (product) { %>
+            <div class="col-6 col-md-4 col-lg-3">
+              <article class="product-card h-100 d-flex flex-column">
+                <% if (product.oldPrice > product.price) { %>
+                  <span class="sale-badge">Sale</span>
+                <% } %>
+                <img class="product-img" src="<%= product.image || '/SDPT_Logo.avif' %>" alt="<%= product.name %>">
+                <div class="product-body d-flex flex-column flex-grow-1">
+                  <h3 class="product-name"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+                  <p class="mb-3">
+                    <span class="price-now">Rs.<%= money(product.price) %></span>
+                    <% if (product.oldPrice > product.price) { %>
+                      <span class="price-old">Rs.<%= money(product.oldPrice) %></span>
+                    <% } %>
+                  </p>
+                  <form class="mt-auto" action="/cart/add/<%= product.id %>" method="post">
+                    <% if (product.stock > 0) { %>
+                      <button type="submit" class="btn btn-brand btn-add w-100">Add to Cart</button>
+                    <% } else { %>
+                      <button type="button" class="btn btn-brand btn-add w-100" disabled>Out of stock</button>
+                    <% } %>
+                  </form>
+                </div>
+              </article>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="container" aria-label="Why shop with us">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="icon">&#128666;</div>
+          <h3>Fast Shipping</h3>
+          <p>Standard delivery in 2&ndash;4 working days. Free shipping on orders of Rs.<%= freeShippingFrom.toLocaleString('en-US') %> or more.</p>
+        </div>
+        <div class="trust-item">
+          <div class="icon">&#127911;</div>
+          <h3>Customer Service</h3>
+          <p>Support is available Monday to Friday, 11:30 AM to 6:00 PM.</p>
+        </div>
+        <div class="trust-item">
+          <div class="icon">&#128274;</div>
+          <h3>Secure Payment</h3>
+          <p>Pay by bank transfer or cash on delivery (COD).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
